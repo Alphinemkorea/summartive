@@ -7,7 +7,7 @@ const resultDiv = document.getElementById("result");
 const toggleBtn = document.getElementById("toggleTheme");
 
 // ===============================
-// 🌙 Load Saved Theme
+// Load Saved Theme
 // ===============================
 if (localStorage.getItem("theme") === "dark") {
   document.body.classList.add("dark");
@@ -15,7 +15,7 @@ if (localStorage.getItem("theme") === "dark") {
 }
 
 // ===============================
-// 🌙 Toggle Dark Mode
+//  Toggle Dark Mode
 // ===============================
 toggleBtn.addEventListener("click", () => {
   document.body.classList.toggle("dark");
@@ -30,14 +30,14 @@ toggleBtn.addEventListener("click", () => {
 });
 
 // ===============================
-// 🔍 Handle Search
+//  Handle Search
 // ===============================
 form.addEventListener("submit", function (e) {
   e.preventDefault();
 
   const word = input.value.trim();
 
-  // ❌ Empty input
+  //  Empty input
   if (!word) {
     showError("Please enter a word.");
     return;
@@ -46,7 +46,7 @@ form.addEventListener("submit", function (e) {
   // ⏳ Loading
   resultDiv.innerHTML = `<p class="loading">Searching...</p>`;
 
-  // 🌐 Fetch API
+  //  Fetch API
   fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
     .then((response) => {
       if (!response.ok) {
@@ -63,7 +63,7 @@ form.addEventListener("submit", function (e) {
 });
 
 // ===============================
-// 📊 Display Word Data
+//  Display Word Data
 // ===============================
 function displayWord(data) {
   const word = data.word || "N/A";
@@ -77,7 +77,7 @@ function displayWord(data) {
     ? meaning.synonyms.join(", ")
     : "No synonyms available";
 
-  // 🔊 Audio
+  //  Audio
   const audio = data.phonetics?.find(p => p.audio)?.audio;
 
   resultDiv.innerHTML = `
@@ -101,7 +101,7 @@ function displayWord(data) {
 }
 
 // ===============================
-// ❌ Error Handler
+//  Error Handler
 // ===============================
 function showError(message) {
   resultDiv.innerHTML = `
